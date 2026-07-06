@@ -1,0 +1,230 @@
+/* Dashboard — card-style banking UI inspired by the "Ideias para implementar" images.
+   Colors stay within the site's existing design system (App.css CSS variables). */
+
+.dashboard-main {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px 60px;
+}
+
+/* ── HERO BALANCE CARD ── */
+.dash-hero {
+  background: linear-gradient(135deg, var(--kuro-aoi-03, #1a2a4a) 0%, var(--kuro-aoi-02, #0f1e38) 100%);
+  border-radius: 20px;
+  padding: 36px 40px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.dash-greeting {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin: 0 0 4px;
+}
+
+.dash-account-type {
+  font-size: 0.82rem;
+  opacity: 0.6;
+  margin: 0 0 20px;
+  letter-spacing: 0.5px;
+}
+
+.dash-balance-label {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.dash-balance {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.dash-hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.dash-info-pill {
+  background: rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+}
+
+/* ── FEEDBACK MESSAGE ── */
+.dash-msg {
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.dash-msg-ok  { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.dash-msg-err { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+
+/* ── QUICK ACTION BUTTONS ── */
+.dash-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.dash-action-btn {
+  flex: 1;
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 10px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.dash-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.13);
+  border-color: var(--kuro-aoi-02, #1a2a4a);
+}
+
+.dash-action-btn--active {
+  border-color: var(--kuro-aoi-03, #1a2a4a);
+  background: var(--kuro-aoi-03, #1a2a4a);
+  color: #fff;
+}
+
+.dash-action-btn--active .dash-action-label {
+  color: #fff;
+}
+
+.dash-action-icon { font-size: 1.5rem; }
+
+.dash-action-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text, #333);
+  text-align: center;
+}
+
+/* ── PANELS ── */
+.dash-panels {
+  margin-bottom: 24px;
+}
+
+.dash-panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  animation: panelIn 0.2s ease;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.dash-panel h2 {
+  font-family: var(--default-font, sans-serif);
+  font-size: 1.3rem;
+  color: var(--kuro-aoi-03, #1a2a4a);
+  margin: 0 0 20px;
+}
+
+.dash-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text, #333);
+  margin-bottom: 12px;
+}
+
+.dash-panel input,
+.dash-select {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border, #ddd);
+  font-size: 1rem;
+  background: #fafafa;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.dash-panel input:focus,
+.dash-select:focus {
+  outline: none;
+  border-color: var(--kuro-aoi-02, #1a2a4a);
+}
+
+.dash-panel-note {
+  font-size: 0.82rem;
+  color: #888;
+  margin: -10px 0 16px;
+}
+
+/* ── EXTRATO ── */
+.extrato-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.extrato-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f8f8f6;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.extrato-meta {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 2px 0 0;
+}
+
+/* ── FOOTER ── */
+.dash-footer {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.dash-logout {
+  color: #c62828 !important;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .dash-hero { padding: 24px 20px; }
+  .dash-balance { font-size: 1.8rem; }
+  .dash-hero-right { align-items: flex-start; }
+  .dash-panel { padding: 20px 16px; }
+  .dashboard-main { padding: 0 12px 40px; }
+}
